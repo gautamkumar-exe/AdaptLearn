@@ -172,13 +172,18 @@ const DashboardModule = (() => {
         const cohort = getActiveCohort();
         let list = cohort.learners || [];
 
+        
         // Apply filters
         if (currentSearchTerm) {
-            list = list.filter(l => 
-                l.name.toLowerCase().includes(currentSearchTerm) || 
-                l.id.toLowerCase().includes(currentSearchTerm)
-            );
+            list = list.filter(l => {
+                const learnerName = String(l.name || "").toLowerCase();
+                const learnerId = String(l.id || "").toLowerCase();
+
+                return learnerName.includes(currentSearchTerm) ||
+                       learnerId.includes(currentSearchTerm);
+            });
         }
+
 
         if (currentStatusFilter !== "all") {
             list = list.filter(l => l.status.toLowerCase() === currentStatusFilter.toLowerCase());
